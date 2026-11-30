@@ -23,10 +23,10 @@ if (video && videoBtn) {
     });
 }
 
-// "Add to My List" button interactivity with sparkly particle burst[cite: 3, 12]
-const addBtn = document.getElementById('addBtn');
+// "Add to My List" button interactivity across all posters with sparkly particle burst
+const addBtns = document.querySelectorAll('.js-add-btn');
 
-if (addBtn) {
+addBtns.forEach((addBtn) => {
     addBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         addBtn.classList.toggle('added');
@@ -63,4 +63,4 @@ if (addBtn) {
             addBtn.textContent = 'Add to My List';
         }
     });
-}
+});

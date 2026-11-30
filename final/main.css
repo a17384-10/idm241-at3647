@@ -12,7 +12,7 @@ body {
   align-items: center;
 }
 
-/* video container */
+/* video container (preserved from original) */
 .page-container {
   display: flex;
   align-items: flex-start;
@@ -20,6 +20,20 @@ body {
   gap: 32px;
   padding: 40px 20px;
   flex-wrap: wrap;
+}
+
+/* side-by-side posters row */
+.posters-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 40px 20px 48px;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1000px;
+  box-sizing: border-box;
 }
 
 .poster-section {
@@ -33,12 +47,12 @@ body {
 .poster {
   position: relative;
   width: 100%;
+  aspect-ratio: 2 / 3;
   border-radius: 16px;
   overflow: hidden;
   cursor: pointer;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
-  margin-top: 40px;
 }
 
 .poster:hover {
@@ -161,7 +175,6 @@ body {
   }
 }
 
-/* Hover State: Smooth Scale Lift & Expanding Focus Wave */
 .play-btn:hover {
   animation: none !important;
   background-color: #ffef19;
@@ -209,7 +222,6 @@ body {
   justify-content: center;
   transform: translateY(20px);
   opacity: 0;
-  /* Removed transition-delay here for instant response */
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
 }
 
@@ -277,7 +289,6 @@ body {
 }
 
 .add-btn.added {
-  /* Semi-transparent yellow preserves backdrop-filter blur */
   background: rgba(248, 232, 0, 0.85);
   color: #000000;
   border-color: #f8e800;
@@ -312,7 +323,7 @@ body {
   100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
 }
 
-/* Video Section Styling */
+/* Video Section Styling (Restored) */
 .video-section {
   width: 280px;
   display: flex;
@@ -376,7 +387,7 @@ body {
   text-align: center;
 }
 
-/* Documentation Explanation Styling with Distinct Section Highlights */
+/* Documentation Explanation Styling */
 .bottom-text {
   width: 100%;
   max-width: 700px;
@@ -413,7 +424,6 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* Triggers Section */
 .section-triggers {
   background-color: rgba(51, 153, 255, 0.06);
   border-left: 4px solid #ffa7d3;
@@ -424,7 +434,6 @@ body {
   letter-spacing: 0.5px;
 }
 
-/* Rules Section */
 .section-rules {
   background-color: rgba(248, 232, 0, 0.05);
   border-left: 4px solid #f8e800;
@@ -435,7 +444,6 @@ body {
   letter-spacing: 0.5px;
 }
 
-/* Feedback Section */
 .section-feedback {
   background-color: rgba(46, 204, 113, 0.06);
   border-left: 4px solid #2ecc71;
@@ -446,7 +454,6 @@ body {
   letter-spacing: 0.5px;
 }
 
-/* Loops/Mode Section */
 .section-loops {
   background-color: rgba(155, 89, 182, 0.06);
   border-left: 4px solid #9b59b6;
