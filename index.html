@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study: IDM241</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- TUBI TOP NAVBAR -->
+    <nav class="tubi-navbar">
+        <div class="nav-inner">
+            <a href="https://tubitv.com/" target="_blank" rel="noopener noreferrer" class="tubi-wordmark" aria-label="Tubi Home">
+                <span class="wordmark-text">link to tubi</span>
+            </a>
+            <div class="nav-links">
+                <a href="#overview">Overview</a>
+                <a href="#context">Context</a>
+                <a href="#process">Process</a>
+                <a href="#solution">Solution</a>
+                <a href="#results">Results</a>
+            </div>
+            <a href="https://idm241-at3647-f0ddroha2-anyelisas-projects.vercel.app/final/build.html" target="_blank" rel="noopener noreferrer" class="nav-cta-pill">Launch Final Build</a>
+        </div>
+    </nav>
+
+    <!-- HERO BANNER (TUBI PURPLE BRAND STYLE) -->
+    <section class="tubi-hero-banner">
+        <div class="hero-backdrop-glow"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="tubi-meta-tags">
+                    <span class="tag-free">FREE</span>
+                    <span class="tag-course">IDM 241 • UI/UX Case Study</span>
+                    <span class="tag-rating">TV-PG</span>
+                </div>
+                <h1>Tubi Poster Microinteractions</h1>
+                <p class="hero-description">
+                    Designing and engineering tactile, multi-state hover and toggle microinteractions for streaming media cards using pure HTML, CSS keyframe animations, and vanilla JavaScript.
+                </p>
+                <div class="hero-actions">
+                    <a href="https://idm241-at3647-f0ddroha2-anyelisas-projects.vercel.app/final/build.html" target="_blank" rel="noopener noreferrer" class="btn-tubi-purple">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        Launch Final Build
+                    </a>
+                    <a href="#solution" class="btn-tubi-glass">Try Live Preview</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-poster-showcase">
+                    <img src="pictures/hero.png" alt="Final Tubi Poster Row featuring Goosebumps, My Little Pony: Friendship is Magic, and The Adventures of Sharkboy and Lavagirl">
+                </div>
+                <span class="visual-caption">Final 3-Card Row Implementation</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="case-study-main">
+        <!-- PROJECT METADATA STRIP -->
+        <div class="meta-strip">
+            <div class="meta-cell">
+                <span class="meta-label">ROLE</span>
+                <span class="meta-val">Solo UI/UX Designer &amp; Front-End Dev</span>
+            </div>
+            <div class="meta-cell">
+                <span class="meta-label">TIMELINE</span>
+                <span class="meta-val">3 Iterative Builds (Alpha, Beta, Final)</span>
+            </div>
+            <div class="meta-cell">
+                <span class="meta-label">STACK</span>
+                <span class="meta-val">HTML5, CSS3 Keyframes, Vanilla JS</span>
+            </div>
+            <div class="meta-cell">
+                <span class="meta-label">FRAMEWORK</span>
+                <span class="meta-val">Triggers, Rules, Feedback, Loops</span>
+            </div>
+        </div>
+
+        <!-- 1. OVERVIEW -->
+        <section id="overview" class="tubi-section">
+            <div class="section-header">
+                <h2>Overview</h2>
+            </div>
+            <p>Streaming platforms rely heavily on cover art to capture viewer attention within seconds, yet static or overly abrupt hover states often leave browsing interfaces feeling flat and unresponsive. For this solo UI/UX design and front-end engineering project, I redesigned the poster card microinteraction for <strong>Tubi</strong>—focusing on how a single media tile communicates hierarchy, immediate playback intent, and watchlist confirmation without cluttering the default browsing grid.</p>
+            <p>Across three iterative builds (Alpha, Beta, and Final), I translated Dan Saffer’s microinteraction framework (<strong>Triggers, Rules, Feedback, and Loops/Modes</strong>) into hardware-accelerated CSS transitions and vanilla JavaScript particle physics. The final deliverable scales smoothly across a multi-poster row with contextual genre badges, dual-state pulsing play rings, and a tactile "Add to My List" toggle featuring a 12-particle burst animation—achieving zero layout shift and responsive 60fps feedback across all interactive states.</p>
+        </section>
+
+        <!-- 2. CONTEXT AND CHALLENGES -->
+        <section id="context" class="tubi-section">
+            <div class="section-header">
+                <h2>Context and Challenges</h2>
+            </div>
+
+            <div class="split-cards">
+                <div class="tubi-panel">
+                    <span class="panel-kicker">01 • BACKGROUND &amp; PURPOSE</span>
+                    <h3>Elevating Streaming Discovery</h3>
+                    <p>Created as the capstone build for <strong>IDM 241 (Microinteractions)</strong>, this solo project tasked me with dissecting an existing real-world digital product interaction and elevating its motion choreography, visual feedback, and state persistence. I selected <strong>Tubi</strong> (<a href="https://tubitv.com" target="_blank" rel="noopener noreferrer" class="tubi-link">tubitv.com</a>) because its signature high-contrast yellow-on-obsidian palette provides an ideal canvas for expressive lighting, depth, and progressive disclosure.</p>
+                </div>
+
+                <div class="tubi-panel">
+                    <span class="panel-kicker">02 • THE PROBLEM</span>
+                    <h3>Clutter vs. Weak Affordance</h3>
+                    <p>In standard streaming grids, poster interactions frequently suffer from two UX friction points: <strong>visual clutter</strong> (exposing too much metadata before a user expresses interest) or <strong>weak affordance</strong> (abrupt opacity swaps that fail to distinguish between "play immediately" and "save for later"). Watchlist toggles also frequently lack tactile confirmation, leaving users unsure whether their click registered.</p>
+                </div>
+            </div>
+
+            <div class="tubi-panel full-panel">
+                <span class="panel-kicker">03 • GOALS &amp; OBJECTIVES</span>
+                <h3>Core Success Metrics</h3>
+                <ul class="tubi-list">
+                    <li><strong>Progressive Disclosure:</strong> Keep default 2:3 poster artwork clean and unobstructed while smoothly revealing genre metadata, playback controls, and watchlist actions on hover.</li>
+                    <li><strong>Clear Visual Hierarchy:</strong> Establish unmistakable contrast between the primary action (central Tubi-yellow Play button) and secondary action (frosted-glass "Add to My List" pill).</li>
+                    <li><strong>Tactile State Confirmation:</strong> Engineer distinct hover, active press (<code>scale(0.95)</code>), and toggled states so every pointer movement produces immediate, physical-feeling feedback.</li>
+                    <li><strong>Scalable Architecture:</strong> Refactor single-card ID-bound scripts into reusable, class-driven components capable of powering multiple independent posters simultaneously.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 3. PROCESS AND INSIGHT -->
+        <section id="process" class="tubi-section">
+            <div class="section-header">
+                <h2>Process and Insight</h2>
+            </div>
+            <p>Rather than jumping straight into visual polish, I structured the build around the four pillars of microinteraction design—<strong>Triggers, Rules, Feedback, and Loops/Modes</strong>—and evolved the codebase across three isolated root directories (Alpha, Beta, and Final).</p>
+
+            <div class="trfl-row">
+                <div class="trfl-card">
+                    <span class="trfl-num">01</span>
+                    <h4>Triggers</h4>
+                    <p>Defined 9 distinct user-initiated pointer states: poster hover/unhover, play button hover/click/unhover, and "Add to My List" hover, unhover, toggle-on, and toggle-off.</p>
+                </div>
+                <div class="trfl-card">
+                    <span class="trfl-num">02</span>
+                    <h4>Rules</h4>
+                    <p>Established strict choreography: poster scales by <code>1.08</code> inside a masked <code>2:3</code> frame, backdrop blurs by <code>3px</code>, genre badge slides down <code>20px</code>, and buttons stagger entry delays.</p>
+                </div>
+                <div class="trfl-card">
+                    <span class="trfl-num">03</span>
+                    <h4>Feedback</h4>
+                    <p>Paired visual transitions with tactile motion: active clicks compress elements (<code>0.94–0.95</code>), while toggling "Add to My List" flips the pill to solid Tubi yellow (<code>#ffff13</code>) with a 12-sparkle burst.</p>
+                </div>
+                <div class="trfl-card">
+                    <span class="trfl-num">04</span>
+                    <h4>Loops &amp; Modes</h4>
+                    <p>Engineered ambient CSS keyframe loops (<code>pulseGlow</code>, <code>streamingWave</code>, and <code>radarPing</code>) that guide user attention without causing visual fatigue.</p>
+                </div>
+            </div>
+
+            <h3>Iterative Build Evolution</h3>
+            <p>Each build lives in its own root folder to test structural improvements without breaking prior milestones:</p>
+
+            <div class="episodes-grid">
+                <div class="episode-card">
+                    <div class="episode-top">
+                        <span class="ep-badge">BUILD 01</span>
+                        <span class="ep-tag">Alpha</span>
+                    </div>
+                    <h4>Foundational Hover &amp; Overlay</h4>
+                    <p>Built the core 280px card container on a light canvas with a basic <code>0.45</code> dark overlay, simple <code>scale(1.03)</code> image zoom, and plain text hover color shift on "Add to My List". Documented initial TRFL behavior alongside a reference video player.</p>
+                    <a href="alpha/build/index.html" target="_blank" rel="noopener noreferrer" class="ep-link">Open Alpha Root &rarr;</a>
+                </div>
+
+                <div class="episode-card">
+                    <div class="episode-top">
+                        <span class="ep-badge">BUILD 02</span>
+                        <span class="ep-tag">Beta</span>
+                    </div>
+                    <h4>Dark UI, Glow &amp; Sparkle Physics</h4>
+                    <p>Transitioned to a theater-dark palette (<code>#0b0c10</code>), added <code>backdrop-filter: blur(3px)</code>, introduced the <code>pulseGlow</code> keyframe loop on the play button, and engineered the JavaScript 12-particle sparkle burst and bounce confirmation on click.</p>
+                    <a href="beta/build/index.html" target="_blank" rel="noopener noreferrer" class="ep-link">Open Beta Root &rarr;</a>
+                </div>
+
+                <div class="episode-card ep-featured">
+                    <div class="episode-top">
+                        <span class="ep-badge badge-purple">BUILD 03</span>
+                        <span class="ep-tag">Final</span>
+                    </div>
+                    <h4>Multi-Card Row &amp; Wave Loops</h4>
+                    <p>Scaled from a single ID-targeted poster to a responsive 3-card row (<em>Goosebumps</em>, <em>My Little Pony</em>, and <em>Sharkboy and Lavagirl</em>) using <code>.js-add-btn</code> selectors. Added sliding top-left <strong>Genre Badges</strong>, <code>streamingWave</code> play rings, and <code>radarPing</code> button borders.</p>
+                    <a href="final/build.html" target="_blank" rel="noopener noreferrer" class="ep-link">Open Final Root &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. THE SOLUTION -->
+        <section id="solution" class="tubi-section">
+            <div class="section-header">
+                <h2>The Solution</h2>
+            </div>
+            <p>The final implementation delivers a cohesive, cinema-grade streaming row that balances dramatic lighting with crisp usability. Every transition uses custom <code>cubic-bezier</code> timing curves (such as <code>cubic-bezier(0.34, 1.56, 0.64, 1)</code> for springy button entrances) so elements feel weighted and intentional rather than mechanical.</p>
+
+            <ul class="tubi-list">
+                <li><strong>Contextual Genre Disclosure:</strong> Hovering over a poster lifts the card by <code>-6px</code> with a subtle yellow ambient shadow while sliding a frosted genre badge (e.g., <em>Horror / Thriller</em>, <em>Kids / Animation</em>, <em>Adventure / Family</em>) down into the top-left corner.</li>
+                <li><strong>Dual-State Play Button Choreography:</strong> Upon poster hover, the <code>72px</code> Tubi-yellow Play button scales into view and initiates a continuous <code>pulseGlow</code> shadow loop. Hovering directly over the Play button interrupts the soft glow, scales the button to <code>1.1</code>, and triggers a sharper <code>streamingWave</code> ring loop—signaling immediate playback readiness.</li>
+                <li><strong>Tactile Watchlist Toggle &amp; Particle Burst:</strong> The bottom pill button uses glassmorphism (<code>backdrop-filter: blur(10px)</code>) and emits a yellow <code>radarPing</code> border loop on hover. Clicking it triggers a spring bounce (<code>clickBounce</code>), switches the label to <strong>"✓ Added to List"</strong> on solid yellow, and dynamically spawns 12 randomized CSS-variable sparkle particles via JavaScript before cleaning them from the DOM after <code>600ms</code>.</li>
+            </ul>
+
+            <!-- INTERACTIVE TUBI STREAMING ROW SANDBOX -->
+            <div class="tubi-row-container">
+                <div class="row-header">
+                    <h3>Featured Interactive Row</h3>
+                    <span class="row-hint">Hover posters &amp; click "Add to My List"</span>
+                </div>
+
+                <div class="posters-row">
+                    <!-- goosebumps -->
+                    <div class="poster-section">
+                        <div class="poster">
+                            <div class="genre-badge">Horror / Thriller</div>
+
+                            <img src="pictures/goosebumps-poster.png" alt="Goosebumps Poster" class="poster-image">
+                                
+                            <div class="poster-hover">
+                                <button class="play-btn" aria-label="Play Goosebumps">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </button>
+
+                                <div class="poster-text">
+                                    <button class="add-btn js-add-btn">Add to My List</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- my little pony -->
+                    <div class="poster-section">
+                        <div class="poster">
+                            <div class="genre-badge">Kids / Animation</div>
+
+                            <img src="pictures/mlp.png" alt="My Little Pony: Friendship is Magic Poster" class="poster-image">
+                                
+                            <div class="poster-hover">
+                                <button class="play-btn" aria-label="Play My Little Pony">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </button>
+
+                                <div class="poster-text">
+                                    <button class="add-btn js-add-btn">Add to My List</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- sharkboy and lavagirl -->
+                    <div class="poster-section">
+                        <div class="poster">
+                            <div class="genre-badge">Adventure / Family</div>
+
+                            <img src="pictures/sharklava.png" alt="The Adventures of Sharkboy and Lavagirl Poster" class="poster-image">
+                                
+                            <div class="poster-hover">
+                                <button class="play-btn" aria-label="Play The Adventures of Sharkboy and Lavagirl">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </button>
+
+                                <div class="poster-text">
+                                    <button class="add-btn js-add-btn">Add to My List</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. THE RESULTS -->
+        <section id="results" class="tubi-section">
+            <div class="section-header">
+                <h2>The Results</h2>
+            </div>
+            <p>The project successfully met all functional and experiential objectives set at the start of IDM 241. By decoupling JavaScript behavior from single-element IDs and relying on GPU-composited CSS properties (<code>transform</code>, <code>opacity</code>, and <code>box-shadow</code>), the final build maintains smooth 60fps animations across desktop and responsive viewports with zero layout reflow.</p>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-num">9</span>
+                    <span class="stat-desc">Interactive States &amp; Triggers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">3</span>
+                    <span class="stat-desc">Root Builds (Alpha &rarr; Final)</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">0px</span>
+                    <span class="stat-desc">Layout Shift on Hover</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">60fps</span>
+                    <span class="stat-desc">Pure CSS + Vanilla JS</span>
+                </div>
+            </div>
+
+            <h3>Lessons Learned &amp; Future Improvements</h3>
+            <ul class="tubi-list">
+                <li><strong>Scalable Selectors Early:</strong> In the Alpha and Beta builds, targeting <code>#addBtn</code> with <code>getElementById</code> restricted interactivity to a single card. Refactoring to <code>querySelectorAll('.js-add-btn')</code> with event propagation control (<code>e.stopPropagation()</code>) taught me to design reusable component architecture from day one.</li>
+                <li><strong>Timing Curves Shape Emotion:</strong> Switching from generic <code>ease</code> transitions to custom <code>cubic-bezier</code> curves and staggered <code>transition-delay</code> values transformed the hover state from a simple fade into a choreographed sequence.</li>
+                <li><strong>Next Steps:</strong> In a future iteration, I would add keyboard focus-visible states (<code>:focus-visible</code>) so keyboard and TV-remote users experience the exact same visual choreography as mouse users, alongside <code>prefers-reduced-motion</code> media queries for accessibility.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="tubi-footer">
+        <div class="footer-inner">
+            <span class="tubi-wordmark small"><span class="wordmark-text">tubi</span></span>
+            <p>IDM 241 Microinteractions Case Study • Built with HTML, CSS &amp; Vanilla JavaScript</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
